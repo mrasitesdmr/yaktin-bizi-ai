@@ -41,9 +41,13 @@ a:focus-visible { outline: 2px solid #2c84db; outline-offset: 2px; border-radius
 .section-label { font-family: var(--sans); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);
   border-bottom: 1px solid var(--rule-2); padding-bottom: 10px; margin: 0 0 8px; }
 .topics { list-style: none; margin: 0; padding: 0; }
-.topic a { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--rule-2);
-  text-decoration: none; }
-.topic a:hover h2 { color: var(--accent-ink); }
+.topic { border-bottom: 1px solid var(--rule-2); padding-bottom: 22px; }
+.topic > a { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 22px 0 0; text-decoration: none; }
+.topic > a:hover h2 { color: var(--accent-ink); }
+.sublinks { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--sans); font-size: 14px; }
+.sublinks a { display: inline-block; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-2);
+  text-decoration: none; transition: color .15s, border-color .15s; }
+.sublinks a:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
 .topic h2 { font-family: var(--sans); font-weight: 600; font-size: 22px; line-height: 1.25; margin: 0; transition: color .15s; }
 .topic p { grid-column: 1; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
 .topic .arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--sans); color: var(--faint); font-size: 20px; }
@@ -70,6 +74,10 @@ footer a { color: var(--muted); text-decoration-color: var(--rule); text-underli
           <p>Tekrarlanan isteğin etkisini bir kez uygulamak: zaman aşımına uğrayan bir ödeme isteği güvenle nasıl tekrar denenir?</p>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
+        <ul class="sublinks" aria-label="Idempotency uygulamaları">
+          <li><a href="konular/idempotency/sema/idempotency-lab.html">Idempotency Lab ↗</a></li>
+          <li><a href="konular/idempotency/sema/idempotency-lab-akis.html">Lab sistem akışı ↗</a></li>
+        </ul>
       </li>
     </ul>
   </main>
